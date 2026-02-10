@@ -1,0 +1,30 @@
+<!--
+  ~   Copyright (c) 2025 Logituit. All rights reserved.
+  ~
+  ~   This source code and its contents are the confidential property of
+  ~   Logituit. Unauthorized copying, modification, distribution,
+  ~   or use of this file, via any medium, is strictly prohibited.
+  ~
+  ~  This software is provided solely for the use of Logituit
+  ~  and its authorized clients, in accordance with the applicable license
+  ~  or agreement under which it was distributed.
+  ~
+  -->
+
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="AutomationSuite" parallel="tests" thread-count="3">
+    <test name="Web chrome">
+        <parameter name="platformName" value="web"/>
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="com.logix.test.web.TestWebApp">
+                <methods>
+                    <!-- TC01 - Launch: Verify website launches -->
+                    <include name="verifyAppIsRunning"/>
+
+
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>
