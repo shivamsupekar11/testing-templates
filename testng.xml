@@ -21,6 +21,10 @@
                 <methods>
                     <!-- TC01 - Launch: Verify website launches -->
                     <include name="verifyAppIsRunning"/>
+                    <include name="testTC_001_VerifyWebsiteLaunches"/>
+                    <include name="testTC_002_LoginWithValidCredentials"/>
+                    <include name="testTC_004_ContentTitleVisible"/>
+                    <include name="verifyAppIsRunning"/>
 
 
                 </methods>
