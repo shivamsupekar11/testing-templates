@@ -94,17 +94,18 @@ public class TestWebApp extends LogixBaseTestDriver {
     @Test
     public void testTC_004_ContentTitleVisible() {
         // Step 1: Scroll to the "Blockbuster Movies" rails
-        logixTestInterface.goDown(10, 500, "//a[normalize-space(text()) = 'Blockbuster Movies']");
+        logixTestInterface.sleepQuietly(5000);
+        logixTestInterface.scrollToCardView(0, "//a[normalize-space(text()) = 'Blockbuster Movies']", "","");
         logixTestInterface.checkElement(
                 "//a[normalize-space(text()) = 'Blockbuster Movies']",
                 "PASS: Blockbuster Movies rail heading is visible",
                 "FAIL: Blockbuster Movies rail heading is NOT visible"
         );
-
+        logixTestInterface.sleepQuietly(5000);
         // Step 2: press enter on the "goliyon ki raasleela ram leela"
         // TODO: Confidence score is low (0.63) for this xpath/locator, please reevaluate.
-        logixTestInterface.pressEnter(1, 100, "(//img[contains(@class, 'l-img')])[1]");
-
+        logixTestInterface.pressEnter(1, 100, "//*[@id=\"app\"]/section/div/div/div[2]/div[2]/section/div[1]/div/div/div[1]/div/a/div[1]/div/img");
+        logixTestInterface.sleepQuietly(5000);
         // Step 3: check the title on the detail page which is "goliyon ki raasleela ram leela"
         boolean titleFound = logixTestInterface.checkElement(
                 "//h1[normalize-space(text()) = 'Goliyon Ki Raasleela Ram-Leela']",
@@ -113,6 +114,7 @@ public class TestWebApp extends LogixBaseTestDriver {
         );
         Assert.assertTrue(titleFound, "Expected content title to be visible on the detail page.");
     }
+
 
     // Write Code Here ...
 
